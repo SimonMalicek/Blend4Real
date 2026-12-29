@@ -290,6 +290,11 @@ bool FBlend4RealInputProcessor::HandleKeyDownEvent(FSlateApplication& SlateApp, 
 		bTransientMode = true;
 		ToggleEnabled();
 		TransformController->BeginTransform(TransientTransformMode);
+		// Rotation starts as Ball rotate (Trackball). Pressing R again switches to standard Rotation.
+		if (TransientTransformMode == ETransformMode::Rotation && TransformController->IsTransforming())
+		{
+			TransformController->SwitchToTrackball();
+		}
 		return true;
 	}
 
@@ -417,6 +422,11 @@ bool FBlend4RealInputProcessor::HandleKeyDownEvent(FSlateApplication& SlateApp, 
 	if (UBlend4RealSettings::MatchesChord(Settings->RotationKey, InKeyEvent))
 	{
 		TransformController->BeginTransform(ETransformMode::Rotation);
+		// Rotation starts as Ball rotate (Trackball). Pressing R again switches to standard Rotation.
+		if (TransformController->IsTransforming())
+		{
+			TransformController->SwitchToTrackball();
+		}
 		return true;
 	}
 	if (UBlend4RealSettings::MatchesChord(Settings->ScaleKey, InKeyEvent))
