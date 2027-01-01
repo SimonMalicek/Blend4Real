@@ -61,7 +61,7 @@ Once enabled, you should see a Blend4Real toggle button in the viewport toolbar.
 |--------|-----|-------------|
 | **Reset Translation** | `Alt + G` | Reset selected objects position to origin |
 | **Reset Rotation** | `Alt + R` | Reset selected objects rotation |
-| **Reset Scale** | `Alt + S` | Reset selected objects scale to (1,1,1) |
+| **Reset Scale** | not bound | Reset selected objects scale to (1,1,1). `Alt + S` stays free for Unreal's Simulate |
 
 ### Object Actions
 | Action | Key | Description |

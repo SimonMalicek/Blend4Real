@@ -90,9 +90,10 @@ public:
 		meta = (DisplayName = "Reset Rotation"))
 	FInputChord ResetRotationKey = FInputChord(EModifierKey::Alt, EKeys::R);
 
+	// Not bound by default: Alt+S is Unreal's "Simulate", and this plugin would take the key first.
 	UPROPERTY(Config, EditAnywhere, Category = "Keybindings|Transform Reset",
 		meta = (DisplayName = "Reset Scale"))
-	FInputChord ResetScaleKey = FInputChord(EModifierKey::Alt, EKeys::S);
+	FInputChord ResetScaleKey;
 
 	// ===== Keybindings: Object Actions =====
 	UPROPERTY(Config, EditAnywhere, Category = "Keybindings|Objects",
